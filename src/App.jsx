@@ -1,28 +1,31 @@
-import { useState } from 'react'
+import React from 'react';
+import CoverSection from './components/CoverSection.jsx';
+import DetailsAndCountdown from './components/DetailsAndCountdown.jsx';
+import MapSection from './components/MapSection.jsx';
+import GalleryAndRSVP from './components/GalleryAndRSVP.jsx';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50 flex items-center justify-center">
-      <div className="bg-white p-8 rounded-lg shadow-lg">
-        <h1 className="text-3xl font-bold text-gray-800 mb-4">
-          Vibe Coding Platform
-        </h1>
-        <p className="text-gray-600 mb-6">
-          Your AI-powered development environment
-        </p>
-        <div className="text-center">
-          <button
-            onClick={() => setCount(count + 1)}
-            className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded"
-          >
-            Count is {count}
-          </button>
-        </div>
+    <div className="min-h-screen bg-[rgb(24,18,12)] text-ivory font-serif">
+      {/* Subtle luxury gradient background overlay */}
+      <div className="fixed inset-0 -z-0 pointer-events-none" aria-hidden>
+        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(110,78,40,0.25)] via-[rgba(42,30,20,0.6)] to-[rgba(24,18,12,1)]" />
+        <div className="absolute inset-0" style={{
+          backgroundImage:
+            'radial-gradient(1000px 400px at 20% 0%, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0) 60%), radial-gradient(800px 300px at 80% 100%, rgba(200,160,90,0.08) 0%, rgba(200,160,90,0) 60%)',
+        }} />
       </div>
-    </div>
-  )
-}
 
-export default App
+      <main className="relative z-10">
+        <CoverSection />
+        <DetailsAndCountdown />
+        <MapSection />
+        <GalleryAndRSVP />
+      </main>
+
+      <footer className="relative z-10 text-center py-10 text-sm text-[rgba(255,255,255,0.7)]">
+        © {new Date().getFullYear()} Alex & Bella Wedding. With love and gratitude.
+      </footer>
+    </div>
+  );
+}
